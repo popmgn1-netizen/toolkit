@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Arabic / RTL adjustments. Loaded after all other stylesheets and activated
+   by <html dir="rtl">. Flex/grid direction follows the document direction;
+   these rules only fix the remaining physical left/right declarations.
+   ========================================================================== */
+
+/* The native Windows title-bar buttons always sit at the top-right, so the
+   outer shell keeps its LTR flow. Only the workspace content is mirrored. */
+html[dir="rtl"] body {
+  font-family: "Segoe UI", "Segoe UI Variable Text", Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] .app-shell,
+html[dir="rtl"] .main-shell,
+html[dir="rtl"] .titlebar {
+  direction: ltr;
+}
+
+html[dir="rtl"] .sidebar,
+html[dir="rtl"] .content,
+html[dir="rtl"] .statusbar {
+  direction: rtl;
+}
+
+html[dir="rtl"] .nav-item::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .eyebrow::before {
+  background: linear-gradient(270deg, var(--accent), transparent);
+}
+
+html[dir="rtl"] .right {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* Form controls */
+html[dir="rtl"] .select-wrap::after {
+  right: auto;
+  left: 12px;
+  border-right: 0;
+  border-left: 1.5px solid var(--muted);
+}
+
+html[dir="rtl"] .select {
+  padding-right: 0;
+  padding-left: 32px;
+}
+
+html[dir="rtl"] .input-group-addon {
+  border-left: 0;
+  border-right: 1px solid var(--border-subtle);
+}
+
+html[dir="rtl"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  text-align: right;
+}
+
+/* Paths, numbers and code stay left-to-right for readability. */
+html[dir="rtl"] .mono,
+html[dir="rtl"] input.mono,
+html[dir="rtl"] .slider-value,
+html[dir="rtl"] .progress-percent,
+html[dir="rtl"] kbd {
+  direction: ltr;
+  text-align: left;
+}
+
+html[dir="rtl"] .chip.removable {
+  padding-right: 9px;
+  padding-left: 5px;
+}
+
+html[dir="rtl"] .switch-track::after {
+  left: auto;
+  right: 2px;
+}
+
+html[dir="rtl"] .switch input:checked + .switch-track::after {
+  transform: translateX(-15px);
+}
+
+/* Cards and module pages */
+html[dir="rtl"] .quick-card,
+html[dir="rtl"] .history-table,
+html[dir="rtl"] .log-view {
+  text-align: right;
+}
+
+html[dir="rtl"] .quick-card:hover .quick-link svg {
+  transform: translateX(-3px);
+}
+
+html[dir="rtl"] .stage-toolbar .label {
+  margin-right: 0;
+  margin-left: 2px;
+}
+
+html[dir="rtl"] .crop-handle.nw {
+  left: auto;
+  right: -5px;
+  cursor: nesw-resize;
+}
+
+html[dir="rtl"] .crop-handle.ne {
+  right: auto;
+  left: -5px;
+  cursor: nwse-resize;
+}
+
+html[dir="rtl"] .crop-handle.sw {
+  left: auto;
+  right: -5px;
+  cursor: nwse-resize;
+}
+
+html[dir="rtl"] .crop-handle.se {
+  right: auto;
+  left: -5px;
+  cursor: nesw-resize;
+}
+
+/* Overlays */
+html[dir="rtl"] .toast-host {
+  right: auto;
+  left: 18px;
+}
+
+html[dir="rtl"] .toast {
+  padding: 12px 14px 12px 12px;
+}
+
+html[dir="rtl"] .toast::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .progress-host {
+  right: auto;
+  left: 18px;
+}
+
+html[dir="rtl"] .modal-body ul {
+  padding-right: 17px;
+  padding-left: 0;
+}
+

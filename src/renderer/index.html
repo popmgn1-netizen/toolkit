@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="graphite" data-language="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Toolkit</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/views.css">
+  <link rel="stylesheet" href="styles/rtl.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-glow ambient-glow-a"></span>
+    <span class="ambient-glow ambient-glow-b"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="brandGradient" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5eead4"/>
+                <stop offset="0.5" stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <rect x="2.5" y="2.5" width="27" height="27" rx="8.5" stroke="url(#brandGradient)" stroke-width="1.6" opacity="0.85"/>
+            <path d="M10 10.5h12M16 10.5v12" stroke="url(#brandGradient)" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Toolkit</span>
+          <span class="brand-sub" data-i18n="Developer utility">Developer utility</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+        <div class="nav-group">
+          <div class="nav-label" data-i18n="Workspace">Workspace</div>
+          <a class="nav-item" href="#/dashboard" data-route="dashboard">
+            <span class="nav-icon" data-icon="dashboard"></span>
+            <span class="nav-text" data-i18n="Dashboard">Dashboard</span>
+            <kbd>1</kbd>
+          </a>
+          <a class="nav-item" href="#/ico" data-route="ico">
+            <span class="nav-icon" data-icon="image"></span>
+            <span class="nav-text" data-i18n="Image → ICO">Image → ICO</span>
+            <kbd>2</kbd>
+          </a>
+          <a class="nav-item" href="#/exe" data-route="exe">
+            <span class="nav-icon" data-icon="window"></span>
+            <span class="nav-text" data-i18n="EXE Icon Changer">EXE Icon Changer</span>
+            <kbd>3</kbd>
+          </a>
+          <a class="nav-item" href="#/obfuscator" data-route="obfuscator">
+            <span class="nav-icon" data-icon="shield"></span>
+            <span class="nav-text" data-i18n="Code Protection">Code Protection</span>
+            <kbd>4</kbd>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label" data-i18n="Library">Library</div>
+          <a class="nav-item" href="#/history" data-route="history">
+            <span class="nav-icon" data-icon="history"></span>
+            <span class="nav-text" data-i18n="History">History</span>
+          </a>
+          <a class="nav-item" href="#/settings" data-route="settings">
+            <span class="nav-icon" data-icon="settings"></span>
+            <span class="nav-text" data-i18n="Settings">Settings</span>
+            <kbd>⌘,</kbd>
+          </a>
+          <a class="nav-item" href="#/about" data-route="about">
+            <span class="nav-icon" data-icon="info"></span>
+            <span class="nav-text" data-i18n="About">About</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="local-chip" id="local-chip" data-i18n-title="All processing happens on this computer" title="All processing happens on this computer">
+          <span class="status-dot"></span>
+          <span data-i18n="Local only">Local only</span>
+        </div>
+        <div class="sidebar-meta">
+          <span id="app-version">v1.0.0</span>
+          <button class="icon-button subtle" id="open-command-palette" data-tip="Quick actions (Ctrl K)" data-i18n-title="Quick actions (Ctrl K)" data-i18n-aria-label="Quick actions" aria-label="Open quick actions">
+            <span data-icon="command"></span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="titlebar">
+        <div class="titlebar-drag-region">
+          <div class="titlebar-main">
+            <h1 class="titlebar-title" id="titlebar-title">Toolkit</h1>
+            <div class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb">
+              <span>Toolkit</span>
+            </div>
+          </div>
+          <div class="titlebar-actions">
+            <span class="status-chip" id="titlebar-status">
+              <span class="status-dot"></span>
+              <span data-i18n="Ready">Ready</span>
+            </span>
+            <button class="icon-button" id="open-palette-btn" data-tip="Quick actions (Ctrl K)" data-i18n-title="Quick actions (Ctrl K)" data-i18n-aria-label="Quick actions" aria-label="Quick actions">
+              <span data-icon="search"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="view-root" tabindex="-1">
+        <div class="boot-screen">
+          <div class="boot-mark"></div>
+          <p data-i18n="Preparing workspace…">Preparing workspace…</p>
+        </div>
+      </main>
+
+      <footer class="statusbar">
+        <div class="statusbar-left">
+          <span class="status-dot cyan"></span>
+          <span id="status-text" data-i18n="Ready">Ready</span>
+        </div>
+        <div class="statusbar-right">
+          <span id="status-detail" data-i18n="Files never leave this computer">Files never leave this computer</span>
+          <span class="statusbar-sep"></span>
+          <span id="status-engine">Electron</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toast-host" aria-live="polite" aria-atomic="false"></div>
+  <div class="modal-root" id="modal-root"></div>
+  <div class="progress-host" id="progress-host" aria-hidden="true">
+    <div class="progress-card">
+      <div class="progress-top">
+        <div class="progress-spinner" data-icon="loader"></div>
+        <div class="progress-copy">
+          <span class="progress-label" id="progress-label" data-i18n="Working…">Working…</span>
+          <span class="progress-detail" id="progress-detail"></span>
+        </div>
+        <span class="progress-percent" id="progress-percent"></span>
+      </div>
+      <div class="progress-track"><span class="progress-fill" id="progress-fill"></span></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
